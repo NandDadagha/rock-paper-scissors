@@ -3,14 +3,16 @@ function getComputerChoice() {
     return choice;
 }
 function getHumanChoice() {
-    let choice = prompt("Enter choice:");
-    if(choice == 0 || choice == 1 || choice == 2) {
-        return choice;
-    }
-    else {
-        console.log("Invalid choice");
-        return;
+    let choice = prompt("Enter choice:").trim().toUpperCase();
+    switch(choice) {
+        case "ROCK": return 0;
+        case "PAPER": return 1;
+        case "SCISSORS": return 2;
+        default: return;
     }
 }
+let humanScore = 0, computerScore = 0;
 console.log(getComputerChoice());
 console.log(getHumanChoice());
+console.log(humanScore);
+console.log(computerScore);
