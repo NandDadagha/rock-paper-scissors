@@ -1,5 +1,5 @@
 function getComputerChoice() {
-    let choice = Math.floor((Math.random() * 100) % 3); // only gives 0, 1 or 2
+    let choice = Math.floor(Math.random() * 3); // only gives 0, 1 or 2
     return choice;
 }
 
@@ -14,9 +14,6 @@ function getHumanChoice() {
 }
 
 let humanScore = 0, computerScore = 0;
-
-const computerChoice = getComputerChoice();
-const humanChoice = getHumanChoice();
 
 function playRound(computerChoice, humanChoice) {
     if(computerChoice === humanChoice) {
@@ -47,6 +44,14 @@ function playRound(computerChoice, humanChoice) {
         computerScore++;
     }
 }
-playRound(computerChoice, humanChoice);
-console.log(humanScore);
-console.log(computerScore);
+
+function playGame() {
+    while(humanScore < 5 && computerScore < 5) {
+        let computerChoice = getComputerChoice();
+        let humanChoice = getHumanChoice();
+        playRound(computerChoice, humanChoice);
+    }
+}
+playGame();
+console.log("Your Score: " + Number(humanScore));
+console.log("Computer's Score: " + Number(computerScore));
