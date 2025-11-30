@@ -7,6 +7,7 @@ const scissors = document.querySelector("#scissors");
 const btn = document.querySelector(".btn");
 const hScoreDisplay = document.querySelector("#humanScore");
 const cScoreDisplay = document.querySelector("#computerScore");
+const restart = document.querySelector("#restart");
 
 function getComputerChoice() {
     return Math.floor(Math.random() * 3); // only gives 0, 1 or 2
@@ -18,8 +19,15 @@ function disableButtons() {
     scissors.disabled = true;
 }
 
+function enableButtons() {
+    rock.disabled = false;
+    paper.disabled = false;
+    scissors.disabled = false;
+}
+
 let humanScore = 0;
 let computerScore = 0;
+restart.disabled = true;
 
 function updateScore() {
     cScoreDisplay.textContent = computerScore;
@@ -30,14 +38,28 @@ function checkWinner() {
     if (humanScore == 5) {
         result.textContent = "YOU WIN!!!";
         disableButtons();
+        restart.disabled = false;
+        restart.focus();
         return true;
     }
     if (computerScore == 5) {
         result.textContent = "YOU LOSE!!!";
         disableButtons();
+        restart.disabled = false;
+        restart.focus();
         return true;
     }
     return false;
+}
+
+function reset() {
+    humanScore = 0;
+    computerScore = 0;
+    display.textContent = "Make a move!";
+    result.textContent = "";
+    updateScore();
+    enableButtons();
+    restart.disabled = true;
 }
 
 function playRound(computerChoice, humanChoice) {
@@ -90,5 +112,7 @@ scissors.addEventListener("click", () => {
     let computerChoice = getComputerChoice();
     playRound(computerChoice, humanChoice);
 });
+
+restart.addEventListener("click", reset);
 
 
