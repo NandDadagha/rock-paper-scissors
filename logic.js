@@ -1,10 +1,45 @@
+const display = document.querySelector("#display");
+const result = document.querySelector("#result");
+const container = document.querySelector("#container");
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissors = document.querySelector("#scissors");
+const btn = document.querySelector(".btn");
+const hScoreDisplay = document.querySelector("#humanScore");
+const cScoreDisplay = document.querySelector("#computerScore");
+
 function getComputerChoice() {
-    let choice = Math.floor(Math.random() * 3); // only gives 0, 1 or 2
-    return choice;
+    return Math.floor(Math.random() * 3); // only gives 0, 1 or 2
 }
 
-let humanScore = 0, computerScore = 0;
-const display = document.querySelector("#display");
+function disableButtons() {
+    rock.disabled = true;
+    paper.disabled = true;
+    scissors.disabled = true;
+}
+
+let humanScore = 0;
+let computerScore = 0;
+
+function updateScore() {
+    cScoreDisplay.textContent = computerScore;
+    hScoreDisplay.textContent = humanScore;
+}
+
+function checkWinner() {
+    if (humanScore == 5) {
+        result.textContent = "YOU WIN!!!";
+        disableButtons();
+        return true;
+    }
+    if (computerScore == 5) {
+        result.textContent = "YOU LOSE!!!";
+        disableButtons();
+        return true;
+    }
+    return false;
+}
+
 function playRound(computerChoice, humanChoice) {
     if (computerChoice === humanChoice) {
         display.textContent = "It's a Draw";
@@ -34,24 +69,9 @@ function playRound(computerChoice, humanChoice) {
         computerScore++;
     }
 
-    if (humanScore == 5) {
-        result.textContent = "YOU WIN!!!";
-    }
-    if (computerScore == 5) {
-        result.textContent = "YOU LOSE!!!";
-    }
+    checkWinner();
+    updateScore();
 }
-
-const result = document.querySelector("#result");
-const container = document.querySelector("#container");
-const rock = document.createElement("button");
-rock.textContent = "ROCK";
-const paper = document.createElement("button");
-paper.textContent = "PAPER";
-const scissors = document.createElement("button");
-scissors.textContent = "SCISSORS";
-
-container.append(rock, paper, scissors);
 
 rock.addEventListener("click", () => {
     let humanChoice = 0; // ROCK
